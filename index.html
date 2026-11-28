@@ -49,8 +49,21 @@ body {
     width: 155px;
     height: 155px;
     object-fit: cover;
-    border: 1px solid rgba(255,255,255,.25);
-    box-shadow: 0 0 25px rgba(180,35,45,.25);
+    border: 2px solid #49352f;
+    box-shadow:
+        0 0 5px rgba(130, 75, 55, 0.25),
+        0 0 14px rgba(105, 45, 35, 0.18),
+        inset 0 0 12px rgba(0, 0, 0, 0.8);
+    filter: sepia(12%) brightness(0.88) contrast(1.08);
+    animation: sick-light 4s infinite;
+}
+
+@keyframes sick-light {
+    0%, 100% { opacity: 1; }
+    48% { opacity: .96; }
+    50% { opacity: .91; }
+    52% { opacity: .98; }
+    80% { opacity: .95; }
 }
 
 .nickname {
