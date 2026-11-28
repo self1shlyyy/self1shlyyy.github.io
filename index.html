@@ -4,29 +4,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>se1f1shlyy</title>
+<title>self1shly</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
 <style>
 * {
     box-sizing: border-box;
 }
 
-background:
-    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)),
-    url("6f1f3e24-6a2d-4723-a8ff-158d9bcfd72a.png")
-    center / cover no-repeat fixed;
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 45px 20px;
+    color: #eee;
+    font-family: Georgia, serif;
+    background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.65)),
+        url("6f1f3e24-6a2d-4723-a8ff-158d9bcfd72a.png")
+        center / cover no-repeat fixed;
+}
 
 .container {
-    max-width: 700px;
+    max-width: 760px;
     margin: 0 auto;
 }
 
+/* ШАПКА */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.header-gif {
+    width: 155px;
+    height: 155px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 0 25px rgba(180,35,45,.25);
+}
+
+.nickname {
+    font-family: "UnifrakturMaguntia", Georgia, serif;
+    font-size: 47px;
+    line-height: .95;
+    color: #eee;
+    text-shadow: 0 0 15px rgba(190,35,45,.55);
+    text-align: left;
+}
+
+/* ЗАГОЛОВОК */
+
 h1 {
     text-align: center;
-    font-size: 38px;
-    letter-spacing: 5px;
-    margin-bottom: 35px;
-    text-shadow: 0 2px 15px black;
+    font-family: "UnifrakturMaguntia", Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin: 15px 0 35px;
+    text-shadow: 0 0 15px rgba(180,25,35,.5);
+}
+
+/* СПИСОК */
+
+.playlist {
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.track-line {
+    display: grid;
+    grid-template-columns: 35px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 11px;
+}
+
+.track-number {
+    color: #b94a50;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    text-align: center;
 }
 
 .track {
@@ -34,21 +98,27 @@ h1 {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    padding: 17px 20px;
-    margin-bottom: 12px;
-    background: rgba(0,0,0,0.65);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 12px;
+    padding: 15px 17px;
+    background: rgba(0,0,0,.72);
+    border: 1px solid rgba(180,50,55,.25);
+    border-radius: 5px;
     backdrop-filter: blur(8px);
+    transition: .2s;
+}
+
+.track:hover {
+    border-color: rgba(210,65,70,.7);
+    background: rgba(15,0,0,.85);
 }
 
 .track-name {
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .secret {
-    color: #ff4545;
+    color: #d34b52;
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -56,35 +126,57 @@ h1 {
 }
 
 button {
-    background: white;
-    color: black;
+    background: #d5d0d0;
+    color: #111;
     border: none;
-    border-radius: 20px;
-    padding: 9px 18px;
+    border-radius: 3px;
+    padding: 8px 14px;
     cursor: pointer;
+    font-size: 11px;
     font-weight: bold;
-    min-width: 75px;
+    letter-spacing: 1px;
+    min-width: 67px;
 }
 
 button:hover {
-    background: #cccccc;
+    background: #bd555b;
+    color: white;
 }
 
 @media (max-width: 500px) {
     body {
-        padding: 25px 12px;
+        padding: 30px 12px;
+    }
+
+    .header {
+        gap: 15px;
+    }
+
+    .header-gif {
+        width: 125px;
+        height: 125px;
+    }
+
+    .nickname {
+        font-size: 38px;
     }
 
     h1 {
-        font-size: 27px;
+        font-size: 32px;
+        margin-bottom: 28px;
     }
 
     .track {
-        padding: 14px;
+        padding: 12px;
     }
 
     .track-name {
-        font-size: 13px;
+        font-size: 12px;
+    }
+
+    .track-line {
+        grid-template-columns: 25px 1fr;
+        gap: 6px;
     }
 }
 </style>
@@ -93,8 +185,25 @@ button:hover {
 <body>
 
 <div class="container">
+
+    <div class="header">
+        <img
+            class="header-gif"
+            src="08288dcbbc465731210f8c4ae0c124ff-cropped.gif"
+            alt="GIF"
+        >
+
+        <div class="nickname">
+            sel<br>
+            f1s<br>
+            hly
+        </div>
+    </div>
+
     <h1>music from donates</h1>
-    <div id="playlist"></div>
+
+    <div class="playlist" id="playlist"></div>
+
 </div>
 
 <audio id="audio"></audio>
@@ -146,6 +255,13 @@ const playlist = document.getElementById("playlist");
 let currentTrack = -1;
 
 tracks.forEach((track, index) => {
+    const line = document.createElement("div");
+    line.className = "track-line";
+
+    const number = document.createElement("div");
+    number.className = "track-number";
+    number.textContent = String(index + 1).padStart(2, "0");
+
     const item = document.createElement("div");
     item.className = "track";
 
@@ -178,13 +294,16 @@ tracks.forEach((track, index) => {
         try {
             await audio.play();
         } catch (error) {
-            alert("Не удалось воспроизвести трек. Проверь название MP3-файла.");
+            alert("Не удалось воспроизвести трек. Проверь имя MP3-файла.");
         }
     });
 
     item.appendChild(name);
     item.appendChild(button);
-    playlist.appendChild(item);
+
+    line.appendChild(number);
+    line.appendChild(item);
+    playlist.appendChild(line);
 
     track.button = button;
 });
@@ -200,6 +319,7 @@ function updateButtons() {
 
 audio.addEventListener("play", updateButtons);
 audio.addEventListener("pause", updateButtons);
+
 audio.addEventListener("ended", () => {
     currentTrack = -1;
     updateButtons();
@@ -208,3 +328,4 @@ audio.addEventListener("ended", () => {
 
 </body>
 </html>
+
