@@ -49,12 +49,17 @@ body {
     width: 155px;
     height: 155px;
     object-fit: cover;
-    border: 2px solid #49352f;
+
+    border: 3px solid #554027;
+    outline: 1px solid #80613a;
+
     box-shadow:
-        0 0 5px rgba(130, 75, 55, 0.25),
-        0 0 14px rgba(105, 45, 35, 0.18),
-        inset 0 0 12px rgba(0, 0, 0, 0.8);
-    filter: sepia(12%) brightness(0.88) contrast(1.08);
+        0 0 5px rgba(190, 135, 55, 0.25),
+        0 0 14px rgba(180, 120, 35, 0.22),
+        0 0 28px rgba(145, 95, 25, 0.12),
+        inset 0 0 15px rgba(0, 0, 0, 0.85);
+
+    filter: sepia(18%) brightness(0.88) contrast(1.12);
     animation: sick-light 4s infinite;
 }
 
@@ -65,7 +70,6 @@ body {
     52% { opacity: .98; }
     80% { opacity: .95; }
 }
-
 .nickname {
     font-family: "UnifrakturMaguntia", Georgia, serif;
     font-size: 47px;
