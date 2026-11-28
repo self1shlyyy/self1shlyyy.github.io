@@ -1,15 +1,291 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>self1shly</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 45px 20px;
+    color: #eee;
+    font-family: Georgia, serif;
+    background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.65)),
+        url("6f1f3e24-6a2d-4723-a8ff-158d9bcfd72a.png")
+        center / cover no-repeat fixed;
+}
+
+/* ОСНОВНОЙ КОНТЕЙНЕР */
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* ШАПКА */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.header-gif {
+    width: 155px;
+    height: 155px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 0 25px rgba(180,35,45,.25);
+}
+
+.nickname {
+    font-family: "UnifrakturMaguntia", Georgia, serif;
+    font-size: 47px;
+    line-height: .95;
+    color: #eee;
+    text-shadow: 0 0 15px rgba(190,35,45,.55);
+    text-align: left;
+}
+
+/* ЗАГОЛОВОК */
+
+h1 {
+    text-align: center;
+    font-family: "UnifrakturMaguntia", Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin: 15px 0 35px;
+    text-shadow: 0 0 15px rgba(180,25,35,.5);
+}
+
+/* МУЗЫКАЛЬНЫЙ БЛОК */
+
+.playlist {
+    width: 100%;
+    max-width: 620px;
+    margin: 0;
+    transform: translateX(-35px);
+}
+
+.track-line {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 11px;
+}
+
+/* СУММЫ DONATE */
+
+.donation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #eee;
+    font-size: 13px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.donation-secret {
+    color: #d34b52;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* ТРЕКИ */
+
+.track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 17px;
+    background: rgba(0,0,0,.72);
+    border: 1px solid rgba(180,50,55,.25);
+    border-radius: 5px;
+    backdrop-filter: blur(8px);
+    transition: .2s;
+}
+
+.track:hover {
+    border-color: rgba(210,65,70,.7);
+    background: rgba(15,0,0,.85);
+}
+
+.track-name {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+button {
+    background: #d5d0d0;
+    color: #111;
+    border: none;
+    border-radius: 3px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    min-width: 67px;
+    flex-shrink: 0;
+}
+
+button:hover {
+    background: #bd555b;
+    color: white;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 500px) {
+    body {
+        padding: 30px 12px;
+    }
+
+    .header {
+        gap: 15px;
+    }
+
+    .header-gif {
+        width: 125px;
+        height: 125px;
+    }
+
+    .nickname {
+        font-size: 38px;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 28px;
+    }
+
+    .playlist {
+        transform: translateX(-12px);
+    }
+
+    .track-line {
+        grid-template-columns: 76px 1fr;
+        gap: 7px;
+    }
+
+    .track {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .track-name {
+        font-size: 12px;
+    }
+
+    .donation {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img
+            class="header-gif"
+            src="08288dcbbc465731210f8c4ae0c124ff-cropped.gif"
+            alt="GIF"
+        >
+
+        <div class="nickname">
+            sel<br>
+            f1s<br>
+            hly
+        </div>
+    </div>
+
+    <h1>music from donates</h1>
+
+    <div class="playlist" id="playlist"></div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+
 const tracks = [
-    { title: "dabbackwood — AUTRO", file: "dabbackwood - AUTRO.mp3", price: "25 RUB" },
-    { title: "позови меня с собой — (Polina, Tishamovies remix)", file: "позови меня с собой - (Polina, Tishamovies remix).mp3", price: "50 RUB" },
-    { title: "Bassvictim — Dog Tag freestyle", file: "Bassvictim - Dog Tag freestyle (3).mp3", price: "100 RUB" },
-    { title: "MXRDER — USELESS", file: "MXRDER - USELESS.mp3", price: "250 RUB" },
-    { title: "triplesixdelete — In the head", file: "triplesixdelete - In the head.mp3", price: "500 RUB" },
-    { title: "XXXTENTACION — King", file: "King - XXXTENTACION.mp3", price: "1000 RUB" },
-    { title: "Craspore — Father", file: "Craspore - Father.mp3", price: "2500 RUB" },
-    { title: "NKOHA — AVE MARIA", file: "NKOHA - AVE MARIA.mp3", price: "5000 RUB" },
-    { title: "triplesixdelete — I WON'T GIVE YOU UP", file: "triplesixdelete - I WON'T GIVE YOU UP.mp3", price: "10000 RUB" },
-    { title: "ximora - заткнисьзаткнисьзакройротзаткнипасть", file: "ximora - заткнисьзаткнисьзакройротзаткнипасть (mp3cut.net).mp3", price: "??? RUB", secret: true }
+    {
+        title: "dabbackwood — AUTRO",
+        file: "dabbackwood - AUTRO.mp3",
+        price: "25 RUB"
+    },
+    {
+        title: "позови меня с собой — (Polina, Tishamovies remix)",
+        file: "позови меня с собой - (Polina, Tishamovies remix).mp3",
+        price: "50 RUB"
+    },
+    {
+        title: "Bassvictim — Dog Tag freestyle",
+        file: "Bassvictim - Dog Tag freestyle (3).mp3",
+        price: "100 RUB"
+    },
+    {
+        title: "MXRDER — USELESS",
+        file: "MXRDER - USELESS.mp3",
+        price: "250 RUB"
+    },
+    {
+        title: "triplesixdelete — In the head",
+        file: "triplesixdelete - In the head.mp3",
+        price: "500 RUB"
+    },
+    {
+        title: "XXXTENTACION — King",
+        file: "XXXTENTACION - King.mp3",
+        price: "1000 RUB"
+    },
+    {
+        title: "Craspore — Father",
+        file: "Craspore - Father.mp3",
+        price: "2500 RUB"
+    },
+    {
+        title: "NKOHA — AVE MARIA",
+        file: "NKOHA - AVE MARIA.mp3",
+        price: "5000 RUB"
+    },
+    {
+        title: "triplesixdelete — I WON'T GIVE YOU UP",
+        file: "triplesixdelete - I WON'T GIVE YOU UP.mp3",
+        price: "10000 RUB"
+    },
+    {
+        title: "ximora - заткнисьзаткнисьзакройротзаткнипасть",
+        file: "ximora - заткнисьзаткнисьзакройротзаткнипасть (mp3cut.net).mp3",
+        price: "??? RUB",
+        secret: true
+    }
 ];
 
 const audio = document.getElementById("audio");
@@ -18,15 +294,21 @@ const playlist = document.getElementById("playlist");
 let currentTrack = -1;
 
 tracks.forEach((track, index) => {
+
     const line = document.createElement("div");
     line.className = "track-line";
+
+    // СУММА
 
     const donation = document.createElement("div");
     donation.className = "donation";
 
     const price = document.createElement("span");
     price.textContent = track.price;
+
     donation.appendChild(price);
+
+    // SECRET ПОД СУММОЙ
 
     if (track.secret) {
         const secret = document.createElement("span");
@@ -35,6 +317,8 @@ tracks.forEach((track, index) => {
         donation.appendChild(secret);
     }
 
+    // БЛОК ТРЕКА
+
     const item = document.createElement("div");
     item.className = "track";
 
@@ -42,10 +326,13 @@ tracks.forEach((track, index) => {
     name.className = "track-name";
     name.textContent = track.title;
 
+    // КНОПКА PLAY / PAUSE
+
     const button = document.createElement("button");
     button.textContent = "PLAY";
 
     button.addEventListener("click", async () => {
+
         if (currentTrack === index && !audio.paused) {
             audio.pause();
             return;
@@ -75,6 +362,8 @@ tracks.forEach((track, index) => {
     playlist.appendChild(line);
 });
 
+// ОБНОВЛЕНИЕ КНОПОК
+
 function updateButtons() {
     tracks.forEach((track, index) => {
         track.button.textContent =
@@ -91,3 +380,8 @@ audio.addEventListener("ended", () => {
     currentTrack = -1;
     updateButtons();
 });
+
+</script>
+
+</body>
+</html>
