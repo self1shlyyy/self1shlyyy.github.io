@@ -1,253 +1,15 @@
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>self1shly</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 45px 20px;
-    color: #eee;
-    font-family: Georgia, serif;
-    background:
-        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.65)),
-        url("6f1f3e24-6a2d-4723-a8ff-158d9bcfd72a.png")
-        center / cover no-repeat fixed;
-}
-
-.container {
-    max-width: 760px;
-    margin: 0 auto;
-}
-
-/* ШАПКА */
-
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    margin-bottom: 25px;
-}
-
-.header-gif {
-    width: 155px;
-    height: 155px;
-    object-fit: cover;
-    border: 1px solid rgba(255,255,255,.25);
-    box-shadow: 0 0 25px rgba(180,35,45,.25);
-}
-
-.nickname {
-    font-family: "UnifrakturMaguntia", Georgia, serif;
-    font-size: 47px;
-    line-height: .95;
-    color: #eee;
-    text-shadow: 0 0 15px rgba(190,35,45,.55);
-    text-align: left;
-}
-
-/* ЗАГОЛОВОК */
-
-h1 {
-    text-align: center;
-    font-family: "UnifrakturMaguntia", Georgia, serif;
-    font-size: 42px;
-    font-weight: normal;
-    letter-spacing: 2px;
-    margin: 15px 0 35px;
-    text-shadow: 0 0 15px rgba(180,25,35,.5);
-}
-
-/* СПИСОК */
-
-.playlist {
-    width: 100%;
-    max-width: 620px;
-    margin: 0;
-}
-
-.track-line {
-    display: grid;
-    grid-template-columns: 35px 1fr;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 11px;
-}
-
-.track-number {
-    color: #b94a50;
-    font-family: Georgia, serif;
-    font-size: 14px;
-    text-align: center;
-}
-
-.track {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 15px 17px;
-    background: rgba(0,0,0,.72);
-    border: 1px solid rgba(180,50,55,.25);
-    border-radius: 5px;
-    backdrop-filter: blur(8px);
-    transition: .2s;
-}
-
-.track:hover {
-    border-color: rgba(210,65,70,.7);
-    background: rgba(15,0,0,.85);
-}
-
-.track-name {
-    font-size: 14px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.secret {
-    color: #d34b52;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-left: 8px;
-}
-
-button {
-    background: #d5d0d0;
-    color: #111;
-    border: none;
-    border-radius: 3px;
-    padding: 8px 14px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    min-width: 67px;
-}
-
-button:hover {
-    background: #bd555b;
-    color: white;
-}
-
-@media (max-width: 500px) {
-    body {
-        padding: 30px 12px;
-    }
-
-    .header {
-        gap: 15px;
-    }
-
-    .header-gif {
-        width: 125px;
-        height: 125px;
-    }
-
-    .nickname {
-        font-size: 38px;
-    }
-
-    h1 {
-        font-size: 32px;
-        margin-bottom: 28px;
-    }
-
-    .track {
-        padding: 12px;
-    }
-
-    .track-name {
-        font-size: 12px;
-    }
-
-    .track-line {
-        grid-template-columns: 25px 1fr;
-        gap: 6px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="header">
-        <img
-            class="header-gif"
-            src="08288dcbbc465731210f8c4ae0c124ff-cropped.gif"
-            alt="GIF"
-        >
-
-        <div class="nickname">
-            sel<br>
-            f1s<br>
-            hly
-        </div>
-    </div>
-
-    <h1>music from donates</h1>
-
-    <div class="playlist" id="playlist"></div>
-
-</div>
-
-<audio id="audio"></audio>
-
-<script>
 const tracks = [
-    {
-        title: "dabbackwood — AUTRO",
-        file: "dabbackwood - AUTRO.mp3"
-    },
-    {
-        title: "позови меня с собой — (Polina, Tishamovies remix)",
-        file: "позови меня с собой - (Polina, Tishamovies remix).mp3"
-    },
-    {
-        title: "Bassvictim — Dog Tag freestyle",
-        file: "Bassvictim - Dog Tag freestyle (3).mp3"
-    },
-    {
-        title: "MXRDER — USELESS",
-        file: "MXRDER - USELESs.mp3"
-    },
-    {
-        title: "triplesixdelete — In the head",
-        file: "triplesixdelete - In the head.mp3"
-    },
-    {
-        title: "XXXTENTACION — King",
-        file: "King - XXXTENTACION.mp3"
-    },
-    {
-        title: "Craspore — Father",
-        file: "Craspore - Father.mp3"
-    },
-    {
-        title: "NKOHA — AVE MARIA",
-        file: "NKOHA - AVE MARIA.mp3"
-    },
-    {
-        title: "triplesixdelete — I WON'T GIVE YOU UP",
-        file: "triplesixdelete - I WON'T GIVE YOU UP.mp3",
-        secret: true
-    }
+    { title: "dabbackwood — AUTRO", file: "dabbackwood - AUTRO.mp3", price: "25 RUB" },
+    { title: "позови меня с собой — (Polina, Tishamovies remix)", file: "позови меня с собой - (Polina, Tishamovies remix).mp3", price: "50 RUB" },
+    { title: "Bassvictim — Dog Tag freestyle", file: "Bassvictim - Dog Tag freestyle (3).mp3", price: "100 RUB" },
+    { title: "MXRDER — USELESS", file: "MXRDER - USELESS.mp3", price: "250 RUB" },
+    { title: "triplesixdelete — In the head", file: "triplesixdelete - In the head.mp3", price: "500 RUB" },
+    { title: "XXXTENTACION — King", file: "King - XXXTENTACION.mp3", price: "1000 RUB" },
+    { title: "Craspore — Father", file: "Craspore - Father.mp3", price: "2500 RUB" },
+    { title: "NKOHA — AVE MARIA", file: "NKOHA - AVE MARIA.mp3", price: "5000 RUB" },
+    { title: "triplesixdelete — I WON'T GIVE YOU UP", file: "triplesixdelete - I WON'T GIVE YOU UP.mp3", price: "10000 RUB" },
+    { title: "ximora - заткнисьзаткнисьзакройротзаткнипасть", file: "ximora - заткнисьзаткнисьзакройротзаткнипасть (mp3cut.net).mp3", price: "??? RUB", secret: true }
 ];
 
 const audio = document.getElementById("audio");
@@ -259,9 +21,19 @@ tracks.forEach((track, index) => {
     const line = document.createElement("div");
     line.className = "track-line";
 
-    const number = document.createElement("div");
-    number.className = "track-number";
-    number.textContent = String(index + 1).padStart(2, "0");
+    const donation = document.createElement("div");
+    donation.className = "donation";
+
+    const price = document.createElement("span");
+    price.textContent = track.price;
+    donation.appendChild(price);
+
+    if (track.secret) {
+        const secret = document.createElement("span");
+        secret.className = "donation-secret";
+        secret.textContent = "SECRET";
+        donation.appendChild(secret);
+    }
 
     const item = document.createElement("div");
     item.className = "track";
@@ -269,13 +41,6 @@ tracks.forEach((track, index) => {
     const name = document.createElement("div");
     name.className = "track-name";
     name.textContent = track.title;
-
-    if (track.secret) {
-        const label = document.createElement("span");
-        label.className = "secret";
-        label.textContent = "SECRET";
-        name.appendChild(label);
-    }
 
     const button = document.createElement("button");
     button.textContent = "PLAY";
@@ -299,14 +64,15 @@ tracks.forEach((track, index) => {
         }
     });
 
+    track.button = button;
+
     item.appendChild(name);
     item.appendChild(button);
 
-    line.appendChild(number);
+    line.appendChild(donation);
     line.appendChild(item);
-    playlist.appendChild(line);
 
-    track.button = button;
+    playlist.appendChild(line);
 });
 
 function updateButtons() {
@@ -325,8 +91,3 @@ audio.addEventListener("ended", () => {
     currentTrack = -1;
     updateButtons();
 });
-</script>
-
-</body>
-</html>
-
