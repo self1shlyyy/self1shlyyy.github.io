@@ -1,1 +1,262 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>my music</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 45px 15px;
+
+  background:
+    linear-gradient(#0009, #0009),
+    url("d570609c515901e8e9f154b8200806b.jpg")
+    center / cover fixed;
+
+  color: white;
+  font-family: Arial, sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 550px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 35px;
+  letter-spacing: 2px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 17px;
+  margin-bottom: 10px;
+
+  background: #111111bb;
+  border: 1px solid #ffffff25;
+  border-radius: 9px;
+
+  backdrop-filter: blur(8px);
+}
+
+.info {
+  min-width: 0;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.artist {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.secret {
+  color: #aaa;
+  font-size: 10px;
+  margin-left: 5px;
+  letter-spacing: 1px;
+}
+
+button {
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 17px;
+  min-width: 85px;
+  cursor: pointer;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+button:hover {
+  background: #ccc;
+}
+
+button.active {
+  background: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>my music</h1>
+
+  <div id="playlist"></div>
+
+  <audio id="audio"></audio>
+
+</div>
+
+<script>
+
+const tracks = [
+
+  {
+    name: "AUTRO",
+    artist: "dabbackwood",
+    file: "dabbackwood - AUTRO.mp3"
+  },
+
+  {
+    name: "позови меня с собой",
+    artist: "Polina, Tishamovies remix",
+    file: "позови меня с собой - (Polina, Tishamovies remix).mp3"
+  },
+
+  {
+    name: "Dog Tag freestyle",
+    artist: "Bassvictim",
+    file: "Bassvictim - Dog Tag freestyle (3).mp3"
+  },
+
+  {
+    name: "USELESS",
+    artist: "MXRDER",
+    file: "MXRDER - USELESS.mp3"
+  },
+
+  {
+    name: "In the head",
+    artist: "triplesixdelete",
+    file: "triplesixdelete - In the head.mp3"
+  },
+
+  {
+    name: "King",
+    artist: "XXXTENTACION",
+    file: "XXXTENTACION - King.mp3"
+  },
+
+  {
+    name: "Father",
+    artist: "Craspore",
+    file: "Craspore - Father.mp3"
+  },
+
+  {
+    name: "AVE MARIA",
+    artist: "NKOHA",
+    file: "NKOHA - AVE MARIA.mp3"
+  },
+
+  {
+    name: "I WON'T GIVE YOU UP",
+    artist: "triplesixdelete",
+    file: "triplesixdelete - I WON'T GIVE YOU UP.mp3",
+    secret: true
+  }
+
+];
+
+const audio = document.getElementById("audio");
+const playlist = document.getElementById("playlist");
+
+let current = -1;
+
+tracks.forEach((track, index) => {
+
+  const item = document.createElement("div");
+  item.className = "track";
+
+  const info = document.createElement("div");
+  info.className = "info";
+
+  const name = document.createElement("div");
+  name.className = "name";
+  name.textContent = track.name;
+
+  if (track.secret) {
+    const secret = document.createElement("span");
+    secret.className = "secret";
+    secret.textContent = "SECRET";
+    name.appendChild(secret);
+  }
+
+  const artist = document.createElement("div");
+  artist.className = "artist";
+  artist.textContent = track.artist;
+
+  info.appendChild(name);
+  info.appendChild(artist);
+
+  const button = document.createElement("button");
+  button.textContent = "▶ Play";
+
+  button.addEventListener("click", () => {
+
+    if (current === index && !audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    if (current !== index) {
+      current = index;
+      audio.src = track.file;
+    }
+
+    audio.play().catch(() => {
+      button.textContent = "Ошибка";
+    });
+
+    updateButtons();
+
+  });
+
+  item.appendChild(info);
+  item.appendChild(button);
+
+  playlist.appendChild(item);
+
+});
+
+function updateButtons() {
+
+  document.querySelectorAll(".track button")
+    .forEach((button, index) => {
+
+      const playing = index === current && !audio.paused;
+
+      button.textContent = playing ? "❚❚ Pause" : "▶ Play";
+      button.classList.toggle("active", playing);
+
+    });
+
+}
+
+audio.addEventListener("play", updateButtons);
+audio.addEventListener("pause", updateButtons);
+audio.addEventListener("ended", updateButtons);
+
+</script>
+
+</body>
+</html>
+
