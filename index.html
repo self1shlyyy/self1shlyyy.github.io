@@ -245,6 +245,26 @@ button:hover {
         font-size: 11px;
     }
 }
+.warning {
+    position: fixed;
+    top: 22px;
+    right: 28px;
+    z-index: 1000;
+    color: #d6d0b8;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(210,190,100,.35);
+}
+
+.warning span {
+    color: #ffd447;
+    font-size: 19px;
+    margin-right: 6px;
+    text-shadow:
+        0 0 5px #ffd447,
+        0 0 12px rgba(255,210,50,.7);
+}    
 </style>
 
 </head>
@@ -268,7 +288,11 @@ button:hover {
     </div>
 
     <h1>music from donates</h1>
-
+    
+<div class="warning">
+    <span>⚠</span> берегите ушки
+</div>
+    
     <div class="playlist" id="playlist"></div>
 
 </div>
