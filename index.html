@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
     
+
 <style>
 * {
     box-sizing: border-box;
@@ -87,18 +88,25 @@ h1 {
     font-weight: normal;
     letter-spacing: 2px;
     margin: 15px 0 35px;
-    text-shadow: 0 0 15px rgba(180,180,180,.5);
+    color: #eeeeee;
+
+    text-shadow:
+        0 0 4px #fff,
+        0 0 10px rgba(255,255,255,.9),
+        0 0 22px rgba(220,220,220,.8),
+        0 0 40px rgba(180,180,180,.7);
 }
 
 h1::before,
 h1::after {
-    content: "✛";
+    content: "✟";
     display: inline-block;
     color: #cfcfcf;
     font-family: Georgia, serif;
     font-size: 30px;
     margin: 0 22px;
     vertical-align: 5px;
+
     text-shadow:
         0 0 5px #fff,
         0 0 12px #aaa,
@@ -113,6 +121,7 @@ h1::after {
     margin: 0;
     position: relative;
     left: 54px;
+}
 
 .track-line {
     display: grid;
@@ -209,36 +218,33 @@ button:hover {
     }
 
     h1 {
-    text-align: center;
-    font-family: "UnifrakturMaguntia", Georgia, serif;
-    font-size: 42px;
-    font-weight: normal;
-    letter-spacing: 2px;
-    margin: 15px 0 35px;
-    color: #eeeeee;
+        font-size: 32px;
+        margin-bottom: 28px;
+    }
 
-    text-shadow:
-        0 0 3px #fff,
-        0 0 8px rgba(255,255,255,.9),
-        0 0 18px rgba(220,220,220,.8),
-        0 0 35px rgba(180,180,180,.6);
+    .playlist {
+        transform: translateX(-12px);
+        left: 0;
+    }
+
+    .track-line {
+        grid-template-columns: 76px 1fr;
+        gap: 7px;
+    }
+
+    .track {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .track-name {
+        font-size: 12px;
+    }
+
+    .donation {
+        font-size: 11px;
+    }
 }
-
-h1::before,
-h1::after {
-    content: "✛";
-    display: inline-block;
-    color: #bdbdbd;
-    font-size: 0.8em;
-    margin: 0 25px;
-    vertical-align: middle;
-
-    text-shadow:
-        0 0 5px rgba(220,220,220,.8),
-        0 0 12px rgba(180,180,180,.6),
-        0 0 22px rgba(140,140,140,.4);
-}
-    
 </style>
 
 </head>
