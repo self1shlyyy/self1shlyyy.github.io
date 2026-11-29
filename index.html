@@ -232,6 +232,21 @@ button:hover {
     h1 {
     font-family: "UnifrakturMaguntia", cursive;
 }
+    h1::before,
+h1::after {
+    content: "✛";
+    display: inline-block;
+    color: #bdbdbd;
+    font-size: 0.8em;
+    margin: 0 25px;
+    vertical-align: middle;
+
+    text-shadow:
+        0 0 5px rgba(220, 220, 220, 0.8),
+        0 0 12px rgba(180, 180, 180, 0.6),
+        0 0 22px rgba(140, 140, 140, 0.4);
+}
+    
 </style>
 
 </head>
