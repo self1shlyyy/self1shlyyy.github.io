@@ -87,7 +87,22 @@ h1 {
     font-weight: normal;
     letter-spacing: 2px;
     margin: 15px 0 35px;
-    text-shadow: 0 0 15px rgba(180,25,35,.5);
+    text-shadow: 0 0 15px rgba(180,180,180,.5);
+}
+
+h1::before,
+h1::after {
+    content: "✛";
+    display: inline-block;
+    color: #cfcfcf;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 0 22px;
+    vertical-align: 5px;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #aaa,
+        0 0 22px #777;
 }
 
 /* МУЗЫКАЛЬНЫЙ БЛОК */
